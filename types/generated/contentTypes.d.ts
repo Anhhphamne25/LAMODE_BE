@@ -595,6 +595,7 @@ export interface ApiCategoryhightCategoryhight extends Schema.CollectionType {
 export interface ApiOrderOrder extends Schema.CollectionType {
   collectionName: 'orders';
   info: {
+    description: '';
     displayName: 'order';
     pluralName: 'orders';
     singularName: 'order';
@@ -619,18 +620,11 @@ export interface ApiOrderOrder extends Schema.CollectionType {
       'api::orderitem.orderitem'
     >;
     payment_method: Attribute.Enumeration<
-      ['momo', 'vnpay', 'zalopay', 't\u1EADn n\u01A1i']
+      ['momo', 'vnpay', 'zalopay', 'money']
     >;
     publishedAt: Attribute.DateTime;
-    shippingmethod: Attribute.Enumeration<['tiepkiem']>;
-    status: Attribute.Enumeration<
-      [
-        '\u0111ang x\u1EED l\u00FD',
-        '\u0111\u00E3 thanh to\u00E1n',
-        '\u0111ang giao ',
-        '\u0111\u00E3 giao'
-      ]
-    >;
+    shippingmethod: Attribute.Enumeration<['tiepkiem', 'sieutoc']>;
+    status: Attribute.Enumeration<['processing', 'finished']>;
     total: Attribute.Decimal;
     updatedAt: Attribute.DateTime;
     updatedBy: Attribute.Relation<
@@ -744,13 +738,12 @@ export interface ApiProductProduct extends Schema.CollectionType {
     price: Attribute.Decimal;
     productid: Attribute.UID<'api::product.product', 'Name'>;
     publishedAt: Attribute.DateTime;
-    quantity: Attribute.BigInteger;
     review: Attribute.Relation<
       'api::product.product',
       'oneToOne',
       'api::review.review'
     >;
-    status: Attribute.String;
+    status: Attribute.Enumeration<['soon', 'have', 'donthave']>;
     stock: Attribute.Integer;
     updatedAt: Attribute.DateTime;
     updatedBy: Attribute.Relation<
