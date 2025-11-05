@@ -729,6 +729,7 @@ export interface ApiProductProduct extends Schema.CollectionType {
     description: Attribute.Text;
     discount: Attribute.Decimal;
     Image: Attribute.Media<'images' | 'files' | 'videos' | 'audios', true>;
+    imageurl: Attribute.Text;
     Name: Attribute.String;
     orderitem: Attribute.Relation<
       'api::product.product',

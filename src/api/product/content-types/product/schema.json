@@ -91,6 +91,9 @@
         "have",
         "donthave"
       ]
+    },
+    "imageurl": {
+      "type": "text"
     }
   }
 }
