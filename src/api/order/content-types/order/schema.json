@@ -4,7 +4,8 @@
   "info": {
     "singularName": "order",
     "pluralName": "orders",
-    "displayName": "order"
+    "displayName": "order",
+    "description": ""
   },
   "options": {
     "draftAndPublish": true
@@ -29,16 +30,14 @@
         "momo",
         "vnpay",
         "zalopay",
-        "tận nơi"
+        "money"
       ]
     },
     "status": {
       "type": "enumeration",
       "enum": [
-        "đang xử lý",
-        "đã thanh toán",
-        "đang giao ",
-        "đã giao"
+        "processing",
+        "finished"
       ]
     },
     "total": {
@@ -47,7 +46,8 @@
     "shippingmethod": {
       "type": "enumeration",
       "enum": [
-        "tiepkiem"
+        "tiepkiem",
+        "sieutoc"
       ]
     },
     "note": {
