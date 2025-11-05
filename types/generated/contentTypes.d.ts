@@ -362,6 +362,448 @@ export interface AdminUser extends Schema.CollectionType {
   };
 }
 
+export interface ApiAlbumAlbum extends Schema.CollectionType {
+  collectionName: 'albums';
+  info: {
+    displayName: 'album';
+    pluralName: 'albums';
+    singularName: 'album';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::album.album',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    description: Attribute.Text;
+    media: Attribute.Media<'images' | 'files' | 'videos' | 'audios', true>;
+    products: Attribute.Relation<
+      'api::album.album',
+      'oneToMany',
+      'api::product.product'
+    >;
+    publishedAt: Attribute.DateTime;
+    slug: Attribute.UID<'api::album.album', 'title'>;
+    title: Attribute.String;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<
+      'api::album.album',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiBrandBrand extends Schema.CollectionType {
+  collectionName: 'brands';
+  info: {
+    displayName: 'brand';
+    pluralName: 'brands';
+    singularName: 'brand';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::brand.brand',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    name: Attribute.String;
+    products: Attribute.Relation<
+      'api::brand.brand',
+      'manyToMany',
+      'api::product.product'
+    >;
+    publishedAt: Attribute.DateTime;
+    slug: Attribute.UID;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<
+      'api::brand.brand',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiCartItemCartItem extends Schema.CollectionType {
+  collectionName: 'cart_items';
+  info: {
+    displayName: 'CartItem';
+    pluralName: 'cart-items';
+    singularName: 'cart-item';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    cart: Attribute.Relation<
+      'api::cart-item.cart-item',
+      'manyToOne',
+      'api::cart.cart'
+    >;
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::cart-item.cart-item',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    product: Attribute.Relation<
+      'api::cart-item.cart-item',
+      'oneToOne',
+      'api::product.product'
+    >;
+    publishedAt: Attribute.DateTime;
+    quantity: Attribute.Integer;
+    selected: Attribute.Boolean;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<
+      'api::cart-item.cart-item',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiCartCart extends Schema.CollectionType {
+  collectionName: 'carts';
+  info: {
+    displayName: 'cart';
+    pluralName: 'carts';
+    singularName: 'cart';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    cart_items: Attribute.Relation<
+      'api::cart.cart',
+      'oneToMany',
+      'api::cart-item.cart-item'
+    >;
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<'api::cart.cart', 'oneToOne', 'admin::user'> &
+      Attribute.Private;
+    publishedAt: Attribute.DateTime;
+    total: Attribute.Decimal;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<'api::cart.cart', 'oneToOne', 'admin::user'> &
+      Attribute.Private;
+    users_permissions_user: Attribute.Relation<
+      'api::cart.cart',
+      'oneToOne',
+      'plugin::users-permissions.user'
+    >;
+  };
+}
+
+export interface ApiCategoryCategory extends Schema.CollectionType {
+  collectionName: 'categories';
+  info: {
+    displayName: 'category';
+    pluralName: 'categories';
+    singularName: 'category';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    categoryhight: Attribute.Relation<
+      'api::category.category',
+      'manyToOne',
+      'api::categoryhight.categoryhight'
+    >;
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::category.category',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    description: Attribute.Text;
+    name: Attribute.String;
+    products: Attribute.Relation<
+      'api::category.category',
+      'manyToMany',
+      'api::product.product'
+    >;
+    publishedAt: Attribute.DateTime;
+    slug: Attribute.UID<'api::category.category', 'name'>;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<
+      'api::category.category',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiCategoryhightCategoryhight extends Schema.CollectionType {
+  collectionName: 'categoryhights';
+  info: {
+    displayName: 'categoryhight';
+    pluralName: 'categoryhights';
+    singularName: 'categoryhight';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    categories: Attribute.Relation<
+      'api::categoryhight.categoryhight',
+      'oneToMany',
+      'api::category.category'
+    >;
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::categoryhight.categoryhight',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    name: Attribute.String;
+    products: Attribute.Relation<
+      'api::categoryhight.categoryhight',
+      'manyToMany',
+      'api::product.product'
+    >;
+    publishedAt: Attribute.DateTime;
+    slug: Attribute.UID<'api::categoryhight.categoryhight', 'name'>;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<
+      'api::categoryhight.categoryhight',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiOrderOrder extends Schema.CollectionType {
+  collectionName: 'orders';
+  info: {
+    displayName: 'order';
+    pluralName: 'orders';
+    singularName: 'order';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    address: Attribute.String;
+    createat: Attribute.DateTime;
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::order.order',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    note: Attribute.Text;
+    orderitems: Attribute.Relation<
+      'api::order.order',
+      'oneToMany',
+      'api::orderitem.orderitem'
+    >;
+    payment_method: Attribute.Enumeration<
+      ['momo', 'vnpay', 'zalopay', 't\u1EADn n\u01A1i']
+    >;
+    publishedAt: Attribute.DateTime;
+    shippingmethod: Attribute.Enumeration<['tiepkiem']>;
+    status: Attribute.Enumeration<
+      [
+        '\u0111ang x\u1EED l\u00FD',
+        '\u0111\u00E3 thanh to\u00E1n',
+        '\u0111ang giao ',
+        '\u0111\u00E3 giao'
+      ]
+    >;
+    total: Attribute.Decimal;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<
+      'api::order.order',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    users_permissions_user: Attribute.Relation<
+      'api::order.order',
+      'manyToOne',
+      'plugin::users-permissions.user'
+    >;
+  };
+}
+
+export interface ApiOrderitemOrderitem extends Schema.CollectionType {
+  collectionName: 'orderitems';
+  info: {
+    displayName: 'orderitem';
+    pluralName: 'orderitems';
+    singularName: 'orderitem';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::orderitem.orderitem',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    order: Attribute.Relation<
+      'api::orderitem.orderitem',
+      'manyToOne',
+      'api::order.order'
+    >;
+    price: Attribute.Decimal;
+    product: Attribute.Relation<
+      'api::orderitem.orderitem',
+      'oneToOne',
+      'api::product.product'
+    >;
+    publishedAt: Attribute.DateTime;
+    quantity: Attribute.Integer;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<
+      'api::orderitem.orderitem',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiProductProduct extends Schema.CollectionType {
+  collectionName: 'products';
+  info: {
+    description: '';
+    displayName: 'Product';
+    pluralName: 'products';
+    singularName: 'product';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    album: Attribute.Relation<
+      'api::product.product',
+      'manyToOne',
+      'api::album.album'
+    >;
+    brands: Attribute.Relation<
+      'api::product.product',
+      'manyToMany',
+      'api::brand.brand'
+    >;
+    cart_item: Attribute.Relation<
+      'api::product.product',
+      'oneToOne',
+      'api::cart-item.cart-item'
+    >;
+    categories: Attribute.Relation<
+      'api::product.product',
+      'manyToMany',
+      'api::category.category'
+    >;
+    categoryhights: Attribute.Relation<
+      'api::product.product',
+      'manyToMany',
+      'api::categoryhight.categoryhight'
+    >;
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::product.product',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    description: Attribute.Text;
+    discount: Attribute.Decimal;
+    Image: Attribute.Media<'images' | 'files' | 'videos' | 'audios', true>;
+    Name: Attribute.String;
+    orderitem: Attribute.Relation<
+      'api::product.product',
+      'oneToOne',
+      'api::orderitem.orderitem'
+    >;
+    price: Attribute.Decimal;
+    productid: Attribute.UID<'api::product.product', 'Name'>;
+    publishedAt: Attribute.DateTime;
+    quantity: Attribute.BigInteger;
+    review: Attribute.Relation<
+      'api::product.product',
+      'oneToOne',
+      'api::review.review'
+    >;
+    status: Attribute.String;
+    stock: Attribute.Integer;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<
+      'api::product.product',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiReviewReview extends Schema.CollectionType {
+  collectionName: 'reviews';
+  info: {
+    displayName: 'review';
+    pluralName: 'reviews';
+    singularName: 'review';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    comment: Attribute.Text;
+    createdat: Attribute.DateTime;
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::review.review',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    product: Attribute.Relation<
+      'api::review.review',
+      'oneToOne',
+      'api::product.product'
+    >;
+    publishedAt: Attribute.DateTime;
+    rating: Attribute.Float;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<
+      'api::review.review',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    users_permissions_user: Attribute.Relation<
+      'api::review.review',
+      'oneToOne',
+      'plugin::users-permissions.user'
+    >;
+  };
+}
+
 export interface PluginContentReleasesRelease extends Schema.CollectionType {
   collectionName: 'strapi_releases';
   info: {
@@ -746,6 +1188,11 @@ export interface PluginUsersPermissionsUser extends Schema.CollectionType {
   };
   attributes: {
     blocked: Attribute.Boolean & Attribute.DefaultTo<false>;
+    cart: Attribute.Relation<
+      'plugin::users-permissions.user',
+      'oneToOne',
+      'api::cart.cart'
+    >;
     confirmationToken: Attribute.String & Attribute.Private;
     confirmed: Attribute.Boolean & Attribute.DefaultTo<false>;
     createdAt: Attribute.DateTime;
@@ -760,6 +1207,11 @@ export interface PluginUsersPermissionsUser extends Schema.CollectionType {
       Attribute.SetMinMaxLength<{
         minLength: 6;
       }>;
+    orders: Attribute.Relation<
+      'plugin::users-permissions.user',
+      'oneToMany',
+      'api::order.order'
+    >;
     password: Attribute.Password &
       Attribute.Private &
       Attribute.SetMinMaxLength<{
@@ -767,6 +1219,11 @@ export interface PluginUsersPermissionsUser extends Schema.CollectionType {
       }>;
     provider: Attribute.String;
     resetPasswordToken: Attribute.String & Attribute.Private;
+    review: Attribute.Relation<
+      'plugin::users-permissions.user',
+      'oneToOne',
+      'api::review.review'
+    >;
     role: Attribute.Relation<
       'plugin::users-permissions.user',
       'manyToOne',
@@ -798,6 +1255,16 @@ declare module '@strapi/types' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::album.album': ApiAlbumAlbum;
+      'api::brand.brand': ApiBrandBrand;
+      'api::cart-item.cart-item': ApiCartItemCartItem;
+      'api::cart.cart': ApiCartCart;
+      'api::category.category': ApiCategoryCategory;
+      'api::categoryhight.categoryhight': ApiCategoryhightCategoryhight;
+      'api::order.order': ApiOrderOrder;
+      'api::orderitem.orderitem': ApiOrderitemOrderitem;
+      'api::product.product': ApiProductProduct;
+      'api::review.review': ApiReviewReview;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;
