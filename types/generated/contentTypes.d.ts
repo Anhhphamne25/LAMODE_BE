@@ -464,6 +464,7 @@ export interface ApiCategoryCategory extends Schema.CollectionType {
 export interface ApiCategorytinyCategorytiny extends Schema.CollectionType {
   collectionName: 'categorytinies';
   info: {
+    description: '';
     displayName: 'categorytiny';
     pluralName: 'categorytinies';
     singularName: 'categorytiny';
@@ -485,6 +486,11 @@ export interface ApiCategorytinyCategorytiny extends Schema.CollectionType {
     > &
       Attribute.Private;
     name: Attribute.String;
+    products: Attribute.Relation<
+      'api::categorytiny.categorytiny',
+      'manyToMany',
+      'api::product.product'
+    >;
     publishedAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     updatedBy: Attribute.Relation<
@@ -549,6 +555,11 @@ export interface ApiProductProduct extends Schema.CollectionType {
       'api::product.product',
       'manyToMany',
       'api::category.category'
+    >;
+    categorytinies: Attribute.Relation<
+      'api::product.product',
+      'manyToMany',
+      'api::categorytiny.categorytiny'
     >;
     colors: Attribute.Relation<
       'api::product.product',

@@ -4,7 +4,8 @@
   "info": {
     "singularName": "categorytiny",
     "pluralName": "categorytinies",
-    "displayName": "categorytiny"
+    "displayName": "categorytiny",
+    "description": ""
   },
   "options": {
     "draftAndPublish": true
@@ -19,6 +20,12 @@
       "relation": "manyToMany",
       "target": "api::category.category",
       "mappedBy": "categorytinies"
+    },
+    "products": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::product.product",
+      "inversedBy": "categorytinies"
     }
   }
 }
