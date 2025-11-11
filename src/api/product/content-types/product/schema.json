@@ -70,6 +70,12 @@
       "relation": "manyToMany",
       "target": "api::category.category",
       "inversedBy": "products"
+    },
+    "categorytinies": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::categorytiny.categorytiny",
+      "mappedBy": "products"
     }
   }
 }
