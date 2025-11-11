@@ -13,24 +13,21 @@
   "attributes": {
     "product": {
       "type": "relation",
-      "relation": "oneToOne",
+      "relation": "manyToOne",
       "target": "api::product.product",
-      "inversedBy": "review"
+      "inversedBy": "reviews"
     },
-    "users_permissions_user": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "plugin::users-permissions.user",
-      "inversedBy": "review"
+    "title": {
+      "type": "string"
     },
-    "rating": {
-      "type": "float"
-    },
-    "comment": {
+    "description": {
       "type": "text"
     },
-    "createdat": {
+    "time": {
       "type": "datetime"
+    },
+    "username": {
+      "type": "string"
     }
   }
 }

@@ -4,96 +4,52 @@
   "info": {
     "singularName": "product",
     "pluralName": "products",
-    "displayName": "Product",
-    "description": ""
+    "displayName": "product"
   },
   "options": {
     "draftAndPublish": true
   },
   "pluginOptions": {},
   "attributes": {
-    "Name": {
+    "name": {
       "type": "string"
     },
-    "Image": {
-      "type": "media",
-      "multiple": true,
-      "required": false,
+    "price": {
+      "type": "biginteger"
+    },
+    "description": {
+      "type": "text"
+    },
+    "image": {
       "allowedTypes": [
         "images",
         "files",
         "videos",
         "audios"
-      ]
+      ],
+      "type": "media",
+      "multiple": true
     },
-    "description": {
-      "type": "text"
+    "material": {
+      "type": "string"
     },
-    "price": {
+    "care": {
+      "type": "string"
+    },
+    "rating": {
       "type": "decimal"
     },
-    "stock": {
-      "type": "integer"
+    "inStock": {
+      "type": "boolean"
     },
-    "productid": {
-      "type": "uid",
-      "targetField": "Name"
+    "badge": {
+      "type": "string"
     },
-    "discount": {
-      "type": "decimal"
-    },
-    "categories": {
+    "reviews": {
       "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::category.category",
-      "mappedBy": "products"
-    },
-    "brands": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::brand.brand",
-      "mappedBy": "products"
-    },
-    "cart_item": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::cart-item.cart-item",
-      "mappedBy": "product"
-    },
-    "review": {
-      "type": "relation",
-      "relation": "oneToOne",
+      "relation": "oneToMany",
       "target": "api::review.review",
       "mappedBy": "product"
-    },
-    "categoryhights": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::categoryhight.categoryhight",
-      "mappedBy": "products"
-    },
-    "album": {
-      "type": "relation",
-      "relation": "manyToOne",
-      "target": "api::album.album",
-      "inversedBy": "products"
-    },
-    "orderitem": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::orderitem.orderitem",
-      "mappedBy": "product"
-    },
-    "status": {
-      "type": "enumeration",
-      "enum": [
-        "soon",
-        "have",
-        "donthave"
-      ]
-    },
-    "imageurl": {
-      "type": "text"
     }
   }
 }

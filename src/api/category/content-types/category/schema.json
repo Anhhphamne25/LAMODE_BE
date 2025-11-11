@@ -13,25 +13,6 @@
   "attributes": {
     "name": {
       "type": "string"
-    },
-    "slug": {
-      "type": "uid",
-      "targetField": "name"
-    },
-    "description": {
-      "type": "text"
-    },
-    "products": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::product.product",
-      "inversedBy": "categories"
-    },
-    "categoryhight": {
-      "type": "relation",
-      "relation": "manyToOne",
-      "target": "api::categoryhight.categoryhight",
-      "inversedBy": "categories"
     }
   }
 }
