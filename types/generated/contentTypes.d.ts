@@ -423,6 +423,7 @@ export interface ApiBlogBlog extends Schema.CollectionType {
 export interface ApiCategoryCategory extends Schema.CollectionType {
   collectionName: 'categories';
   info: {
+    description: '';
     displayName: 'category';
     pluralName: 'categories';
     singularName: 'category';
@@ -431,6 +432,11 @@ export interface ApiCategoryCategory extends Schema.CollectionType {
     draftAndPublish: true;
   };
   attributes: {
+    categorytinies: Attribute.Relation<
+      'api::category.category',
+      'manyToMany',
+      'api::categorytiny.categorytiny'
+    >;
     createdAt: Attribute.DateTime;
     createdBy: Attribute.Relation<
       'api::category.category',
@@ -439,6 +445,11 @@ export interface ApiCategoryCategory extends Schema.CollectionType {
     > &
       Attribute.Private;
     name: Attribute.String;
+    products: Attribute.Relation<
+      'api::category.category',
+      'manyToMany',
+      'api::product.product'
+    >;
     publishedAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     updatedBy: Attribute.Relation<
@@ -461,6 +472,11 @@ export interface ApiCategorytinyCategorytiny extends Schema.CollectionType {
     draftAndPublish: true;
   };
   attributes: {
+    categories: Attribute.Relation<
+      'api::categorytiny.categorytiny',
+      'manyToMany',
+      'api::category.category'
+    >;
     createdAt: Attribute.DateTime;
     createdBy: Attribute.Relation<
       'api::categorytiny.categorytiny',
@@ -499,6 +515,11 @@ export interface ApiColorColor extends Schema.CollectionType {
     > &
       Attribute.Private;
     name: Attribute.String;
+    products: Attribute.Relation<
+      'api::color.color',
+      'manyToMany',
+      'api::product.product'
+    >;
     publishedAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     updatedBy: Attribute.Relation<
@@ -513,6 +534,7 @@ export interface ApiColorColor extends Schema.CollectionType {
 export interface ApiProductProduct extends Schema.CollectionType {
   collectionName: 'products';
   info: {
+    description: '';
     displayName: 'product';
     pluralName: 'products';
     singularName: 'product';
@@ -523,6 +545,16 @@ export interface ApiProductProduct extends Schema.CollectionType {
   attributes: {
     badge: Attribute.String;
     care: Attribute.String;
+    categories: Attribute.Relation<
+      'api::product.product',
+      'manyToMany',
+      'api::category.category'
+    >;
+    colors: Attribute.Relation<
+      'api::product.product',
+      'manyToMany',
+      'api::color.color'
+    >;
     createdAt: Attribute.DateTime;
     createdBy: Attribute.Relation<
       'api::product.product',
@@ -542,6 +574,11 @@ export interface ApiProductProduct extends Schema.CollectionType {
       'api::product.product',
       'oneToMany',
       'api::review.review'
+    >;
+    sizes: Attribute.Relation<
+      'api::product.product',
+      'manyToMany',
+      'api::size.size'
     >;
     updatedAt: Attribute.DateTime;
     updatedBy: Attribute.Relation<
@@ -606,6 +643,11 @@ export interface ApiSizeSize extends Schema.CollectionType {
     createdBy: Attribute.Relation<'api::size.size', 'oneToOne', 'admin::user'> &
       Attribute.Private;
     name: Attribute.String;
+    products: Attribute.Relation<
+      'api::size.size',
+      'manyToMany',
+      'api::product.product'
+    >;
     publishedAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     updatedBy: Attribute.Relation<'api::size.size', 'oneToOne', 'admin::user'> &
